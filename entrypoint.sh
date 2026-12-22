@@ -11,10 +11,11 @@ STATUS="$1"
 
 case "$STATUS" in
   complete)
-    xo deployment complete
+    # Status is owned by the Massdriver backend, which watches the Workflow.
+    echo "Deployment ${MASSDRIVER_DEPLOYMENT_ID:-} complete"
     ;;
   fail)
-    xo deployment fail
+    echo "Deployment ${MASSDRIVER_DEPLOYMENT_ID:-} failed"
     ;;
   *)
     echo "Error: Invalid status '$STATUS'. Must be 'complete' or 'fail'." >&2
